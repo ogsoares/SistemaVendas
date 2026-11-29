@@ -66,21 +66,21 @@
             // clientesToolStripMenuItem
             // 
             clientesToolStripMenuItem.Name = "clientesToolStripMenuItem";
-            clientesToolStripMenuItem.Size = new Size(180, 22);
+            clientesToolStripMenuItem.Size = new Size(130, 22);
             clientesToolStripMenuItem.Text = "Clientes";
             clientesToolStripMenuItem.Click += clientesToolStripMenuItem_Click;
             // 
             // produtosToolStripMenuItem
             // 
             produtosToolStripMenuItem.Name = "produtosToolStripMenuItem";
-            produtosToolStripMenuItem.Size = new Size(180, 22);
+            produtosToolStripMenuItem.Size = new Size(130, 22);
             produtosToolStripMenuItem.Text = "Produtos";
             produtosToolStripMenuItem.Click += produtosToolStripMenuItem_Click;
             // 
             // categoriasToolStripMenuItem
             // 
             categoriasToolStripMenuItem.Name = "categoriasToolStripMenuItem";
-            categoriasToolStripMenuItem.Size = new Size(180, 22);
+            categoriasToolStripMenuItem.Size = new Size(130, 22);
             categoriasToolStripMenuItem.Text = "Categorias";
             categoriasToolStripMenuItem.Click += categoriasToolStripMenuItem_Click;
             // 
@@ -94,8 +94,9 @@
             // realizarVendaToolStripMenuItem1
             // 
             realizarVendaToolStripMenuItem1.Name = "realizarVendaToolStripMenuItem1";
-            realizarVendaToolStripMenuItem1.Size = new Size(149, 22);
+            realizarVendaToolStripMenuItem1.Size = new Size(180, 22);
             realizarVendaToolStripMenuItem1.Text = "Realizar Venda";
+            realizarVendaToolStripMenuItem1.Click += realizarVendaToolStripMenuItem1_Click;
             // 
             // janelasToolStripMenuItem1
             // 
@@ -149,14 +150,14 @@
             // sobreToolStripMenuItem1
             // 
             sobreToolStripMenuItem1.Name = "sobreToolStripMenuItem1";
-            sobreToolStripMenuItem1.Size = new Size(180, 22);
+            sobreToolStripMenuItem1.Size = new Size(104, 22);
             sobreToolStripMenuItem1.Text = "Sobre";
             sobreToolStripMenuItem1.Click += sobreToolStripMenuItem1_Click;
             // 
             // sairToolStripMenuItem1
             // 
             sairToolStripMenuItem1.Name = "sairToolStripMenuItem1";
-            sairToolStripMenuItem1.Size = new Size(180, 22);
+            sairToolStripMenuItem1.Size = new Size(104, 22);
             sairToolStripMenuItem1.Text = "Sair";
             sairToolStripMenuItem1.Click += sairToolStripMenuItem1_Click;
             // 
@@ -180,7 +181,6 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem sistemaDeVendasToolStripMenuItem;
-        private ContextMenuStrip contextMenuStrip1;
         private ToolStripMenuItem vendasToolStripMenuItem1;
         private ToolStripMenuItem janelasToolStripMenuItem1;
         private ToolStripMenuItem sistemaToolStripMenuItem1;

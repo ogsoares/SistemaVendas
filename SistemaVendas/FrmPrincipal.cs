@@ -30,6 +30,13 @@ namespace SistemaVendas
             frm.Show();
         }
 
+        private void realizarVendaToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            FrmVendas frm = new FrmVendas();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
         private void horizontalToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             LayoutMdi(MdiLayout.TileHorizontal);
@@ -55,7 +62,7 @@ namespace SistemaVendas
 
         private void sobreToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sistema desenvolvido por: Carlos Eduardo, Gustavo Soares e Júlio Arthur", "Informação", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Sistema desenvolvido por: \nCarlos Eduardo, \nGustavo Soares, \nJúlio Arthur", "Informação", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void sairToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -66,5 +73,7 @@ namespace SistemaVendas
                 Application.Exit();
             }
         }
+
+        
     }
 }
