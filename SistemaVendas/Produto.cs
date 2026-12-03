@@ -27,36 +27,6 @@ namespace SistemaVendas
             set { preco = value.Trim(); }
         }
 
-        public string Telefone { get; set; } = string.Empty;
-
-        public bool Incluir()
-        {
-            string sql = "INSERT INTO Produto (Nome, Preco) " +
-                         "VALUES (@Nome, @Preco); " +
-                         "SELECT CAST(SCOPE_IDENTITY() AS int);";
-
-            using (SqlConnection conn = conexao.CriarConexao())
-            {
-                using (SqlCommand comando = new SqlCommand(sql, conn))
-                {
-                    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 50).Value = Nome;
-                    comando.Parameters.Add("@Preco", SqlDbType.Decimal, 18).Value = decimal.Parse(Preco);
-
-                    conn.Open();
-
-                    object resultado = comando.ExecuteScalar();
-
-                    if (resultado == null || resultado == DBNull.Value)
-                    {
-                        return false;
-                    }
-
-                    IdProduto = Convert.ToInt32(resultado);
-                    return true;
-                }
-            }
-        }
-
         public bool Consultar(int idProduto)
         {
             string sql = "SELECT IdProduto, Nome, Preco " +
@@ -84,7 +54,35 @@ namespace SistemaVendas
                         return true;
                     }
                 }
-                      
+
+            }
+        }
+
+        public bool Incluir()
+        {
+            string sql = "INSERT INTO Produto (Nome, Preco) " +
+                         "VALUES (@Nome, @Preco); " +
+                         "SELECT CAST(SCOPE_IDENTITY() AS int);";
+
+            using (SqlConnection conn = conexao.CriarConexao())
+            {
+                using (SqlCommand comando = new SqlCommand(sql, conn))
+                {
+                    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 50).Value = Nome;
+                    comando.Parameters.Add("@Preco", SqlDbType.Decimal, 18).Value = decimal.Parse(Preco);
+
+                    conn.Open();
+
+                    object resultado = comando.ExecuteScalar();
+
+                    if (resultado == null || resultado == DBNull.Value)
+                    {
+                        return false;
+                    }
+
+                    IdProduto = Convert.ToInt32(resultado);
+                    return true;
+                }
             }
         }
 

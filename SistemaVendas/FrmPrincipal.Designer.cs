@@ -94,7 +94,7 @@
             // realizarVendaToolStripMenuItem1
             // 
             realizarVendaToolStripMenuItem1.Name = "realizarVendaToolStripMenuItem1";
-            realizarVendaToolStripMenuItem1.Size = new Size(180, 22);
+            realizarVendaToolStripMenuItem1.Size = new Size(149, 22);
             realizarVendaToolStripMenuItem1.Text = "Realizar Venda";
             realizarVendaToolStripMenuItem1.Click += realizarVendaToolStripMenuItem1_Click;
             // 
