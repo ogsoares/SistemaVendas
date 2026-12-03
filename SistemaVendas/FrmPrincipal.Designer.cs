@@ -33,8 +33,10 @@
             clientesToolStripMenuItem = new ToolStripMenuItem();
             produtosToolStripMenuItem = new ToolStripMenuItem();
             categoriasToolStripMenuItem = new ToolStripMenuItem();
+            usuáriosToolStripMenuItem = new ToolStripMenuItem();
             vendasToolStripMenuItem1 = new ToolStripMenuItem();
             realizarVendaToolStripMenuItem1 = new ToolStripMenuItem();
+            verFaturamentoToolStripMenuItem = new ToolStripMenuItem();
             janelasToolStripMenuItem1 = new ToolStripMenuItem();
             organizarToolStripMenuItem1 = new ToolStripMenuItem();
             horizontalToolStripMenuItem1 = new ToolStripMenuItem();
@@ -58,7 +60,7 @@
             // 
             // sistemaDeVendasToolStripMenuItem
             // 
-            sistemaDeVendasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { clientesToolStripMenuItem, produtosToolStripMenuItem, categoriasToolStripMenuItem });
+            sistemaDeVendasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { clientesToolStripMenuItem, produtosToolStripMenuItem, categoriasToolStripMenuItem, usuáriosToolStripMenuItem });
             sistemaDeVendasToolStripMenuItem.Name = "sistemaDeVendasToolStripMenuItem";
             sistemaDeVendasToolStripMenuItem.Size = new Size(71, 20);
             sistemaDeVendasToolStripMenuItem.Text = "Cadastros";
@@ -84,9 +86,16 @@
             categoriasToolStripMenuItem.Text = "Categorias";
             categoriasToolStripMenuItem.Click += categoriasToolStripMenuItem_Click;
             // 
+            // usuáriosToolStripMenuItem
+            // 
+            usuáriosToolStripMenuItem.Name = "usuáriosToolStripMenuItem";
+            usuáriosToolStripMenuItem.Size = new Size(130, 22);
+            usuáriosToolStripMenuItem.Text = "Usuários";
+            usuáriosToolStripMenuItem.Click += usuáriosToolStripMenuItem_Click;
+            // 
             // vendasToolStripMenuItem1
             // 
-            vendasToolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { realizarVendaToolStripMenuItem1 });
+            vendasToolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { realizarVendaToolStripMenuItem1, verFaturamentoToolStripMenuItem });
             vendasToolStripMenuItem1.Name = "vendasToolStripMenuItem1";
             vendasToolStripMenuItem1.Size = new Size(56, 20);
             vendasToolStripMenuItem1.Text = "Vendas";
@@ -94,9 +103,16 @@
             // realizarVendaToolStripMenuItem1
             // 
             realizarVendaToolStripMenuItem1.Name = "realizarVendaToolStripMenuItem1";
-            realizarVendaToolStripMenuItem1.Size = new Size(149, 22);
+            realizarVendaToolStripMenuItem1.Size = new Size(180, 22);
             realizarVendaToolStripMenuItem1.Text = "Realizar Venda";
             realizarVendaToolStripMenuItem1.Click += realizarVendaToolStripMenuItem1_Click;
+            // 
+            // verFaturamentoToolStripMenuItem
+            // 
+            verFaturamentoToolStripMenuItem.Name = "verFaturamentoToolStripMenuItem";
+            verFaturamentoToolStripMenuItem.Size = new Size(180, 22);
+            verFaturamentoToolStripMenuItem.Text = "Ver Faturamento";
+            verFaturamentoToolStripMenuItem.Click += verFaturamentoToolStripMenuItem_Click;
             // 
             // janelasToolStripMenuItem1
             // 
@@ -171,6 +187,7 @@
             Name = "FrmPrincipal";
             Text = "Sistema de Vendas";
             WindowState = FormWindowState.Maximized;
+            Load += FrmPrincipal_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -195,5 +212,7 @@
         private ToolStripMenuItem clientesToolStripMenuItem;
         private ToolStripMenuItem produtosToolStripMenuItem;
         private ToolStripMenuItem categoriasToolStripMenuItem;
+        private ToolStripMenuItem usuáriosToolStripMenuItem;
+        private ToolStripMenuItem verFaturamentoToolStripMenuItem;
     }
 }

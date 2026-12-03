@@ -8,6 +8,12 @@ namespace SistemaVendas
         {
             InitializeComponent();
         }
+        private void FrmPrincipal_Load(object sender, EventArgs e)
+        {
+            FrmLogin frm = new FrmLogin();
+            frm.MdiParent = this;
+            frm.Show();
+        }
 
         private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -33,6 +39,20 @@ namespace SistemaVendas
         private void realizarVendaToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             FrmVendas frm = new FrmVendas();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+        private void usuáriosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmUsuario frm = new FrmUsuario();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+        private void verFaturamentoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmFaturamento frm = new FrmFaturamento();
             frm.MdiParent = this;
             frm.Show();
         }
