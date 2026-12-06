@@ -126,5 +126,22 @@ namespace SistemaVendas
                 }
             }
         }
+
+        public DataTable ListarTodas()
+        {
+            string sql = "SELECT IdCategoria, Nome FROM Categoria;";
+            DataTable dt = new DataTable();
+
+            using (SqlConnection conn = conexao.CriarConexao())
+            {
+                using (SqlDataAdapter da = new SqlDataAdapter(sql, conn))
+                {
+                    conn.Open();
+                    da.Fill(dt);
+                }
+            }
+
+            return dt;
+        }
     }
 }

@@ -6,8 +6,8 @@ namespace CRUD
     public class Conexao
     {
         private readonly string stringConexao =
-            "Server=localhost;" +
-            "Database=dbSistemaVendas;" +
+            "Server=localhost\\SQLExpress;" +
+            "Database=SistemaVendas;" +
             "Integrated Security=True;" +
             "TrustServerCertificate=True;";
 

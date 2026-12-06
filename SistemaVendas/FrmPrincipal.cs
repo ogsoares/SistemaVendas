@@ -10,51 +10,54 @@ namespace SistemaVendas
         }
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
-            FrmLogin frm = new FrmLogin();
-            frm.MdiParent = this;
-            frm.Show();
+            menuStrip1.Enabled = false;
+
+            FrmLogin login = new FrmLogin();
+            login.MdiParent = this;
+            login.Dock = DockStyle.Fill;
+            login.Show();
         }
 
         private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FrmCliente frm = new FrmCliente();
-            frm.MdiParent = this;
-            frm.Show();
+            FrmCliente cliente = new FrmCliente();
+            cliente.MdiParent = this;
+            cliente.Show();
         }
 
         private void produtosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FrmProduto frm = new FrmProduto();
-            frm.MdiParent = this;
-            frm.Show();
+            FrmProduto produto = new FrmProduto();
+            produto.MdiParent = this;
+            produto.Show();
         }
 
         private void categoriasToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FrmCategoria frm = new FrmCategoria();
-            frm.MdiParent = this;
-            frm.Show();
+            FrmCategoria categoria = new FrmCategoria();
+            categoria.MdiParent = this;
+            categoria.Show();
         }
 
         private void realizarVendaToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            FrmVendas frm = new FrmVendas();
-            frm.MdiParent = this;
-            frm.Show();
+            FrmVendas vendas = new FrmVendas();
+            vendas.MdiParent = this;
+            vendas.Show();
         }
 
         private void usuáriosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FrmUsuario frm = new FrmUsuario();
-            frm.MdiParent = this;
-            frm.Show();
+            FrmUsuario usuario = new FrmUsuario();
+            usuario.MdiParent = this;
+            usuario.Show();
         }
 
         private void verFaturamentoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FrmFaturamento frm = new FrmFaturamento();
-            frm.MdiParent = this;
-            frm.Show();
+            FrmFaturamento faturamento = new FrmFaturamento();
+            faturamento.MdiParent = this;
+            faturamento.Show();
         }
 
         private void horizontalToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -86,6 +89,20 @@ namespace SistemaVendas
         }
 
         private void sairToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            DialogResult sair = MessageBox.Show("Deseja Desconectar o Usuário?", "Aviso", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (sair == DialogResult.Yes)
+            {
+                menuStrip1.Enabled = false;
+
+                FrmLogin login = new FrmLogin();
+                login.MdiParent = this;
+                login.Dock = DockStyle.Fill;
+                login.Show();
+            }
+        }
+
+        private void desconectarEFecharToolStripMenuItem_Click(object sender, EventArgs e)
         {
             DialogResult sair = MessageBox.Show("Deseja Sair do Sistema?", "Aviso", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (sair == DialogResult.Yes)
