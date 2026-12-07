@@ -1,15 +1,30 @@
-﻿using System;
+﻿using CRUD;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace SistemaVendas
 {
     public partial class FrmProduto : Form
     {
+        private enum Rotina
+        {
+            Consulta,
+            Inclusao,
+            Alteracao
+        }
+
+        private Rotina Modo = Rotina.Consulta;
+        private bool ProdutoCarregado = false;
+        private bool preenchendoCampos = false;
+        private Produto ProdutoAtual = new Produto();
+
         public FrmProduto()
         {
             InitializeComponent();
@@ -22,347 +37,474 @@ namespace SistemaVendas
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
-            LimparTexto();
-            txtCodigoProduto.Focus();
-        }
-
-        private void LimparTexto()
-        {
-            foreach (Control limpar in Controls)
+            preenchendoCampos = true;
+            try
             {
-                if (limpar is TextBox || limpar is MaskedTextBox || limpar is ComboBox)
+                if (Modo == Rotina.Alteracao && ProdutoCarregado)
                 {
-                    limpar.Text = "";
+                    ExibirProduto(ProdutoAtual);
+                    PrepararConsulta(true);
                 }
+                else
+                {
+                    PrepararConsulta(false);
+                    if (dtgProduto.DataSource is DataTable dt)
+                    {
+                        dt.DefaultView.RowFilter = "";
+                    }
+                    dtgProduto.ClearSelection();
+                    dtgProduto.CurrentCell = null;
+                }
+            }
+            finally
+            {
+                preenchendoCampos = false;
             }
         }
 
-    //    private enum Rotina
-    //    {
-    //        Consulta,
-    //        Inclusao,
-    //        Alteracao
-    //    }
 
-    //    private Rotina Modo = Rotina.Consulta;
-    //    private bool clienteCarregado = false;
-    //    private Cliente clienteAtual = new Cliente();
+        private void txtPreco_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
 
-    //    public Form1()
-    //    {
-    //        InitializeComponent();
-    //    }
+        private void btnNovo_Click(object sender, EventArgs e)
+        {
+            PrepararInclusao();
+        }
 
-    //    private void Form1_Load(object sender, EventArgs e)
-    //    {
-    //        PrepararConsulta(false);
-    //    }
+        private void btnAlterar_Click(object sender, EventArgs e)
+        {
+            PrepararAlteracao();
+        }
 
-    //    private void PrepararConsulta(bool encontrouCliente)
-    //    {
-    //        Modo = Rotina.Consulta;
-    //        clienteCarregado = encontrouCliente;
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            if (!ValidarCampos())
+                return;
 
-    //        grpLocalizar.Enabled = true;
-    //        txtLocalizar.Enabled = true;
-    //        btnConsultar.Enabled = true;
+            if (Modo == Rotina.Inclusao)
+            {
+                Produto novoProduto = CriarProdutoComDadosDoFormulario();
 
-    //        grpDados.Enabled = true;
-    //        DefinirCamposEditaveis(false);
+                try
+                {
+                    if (novoProduto.Incluir())
+                    {
+                        ProdutoAtual = novoProduto;
+                        preenchendoCampos = true;
+                        ExibirProduto(ProdutoAtual);
+                        PrepararConsulta(true);
+                        preenchendoCampos = false;
+                        MessageBox.Show("Produto Incluído Com Sucesso.");
+                        AtualizarGrid();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Não Foi Possível Incluir a Produto.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ExibirErroBanco("incluir", ex);
+                }
+            }
+            else if (Modo == Rotina.Alteracao)
+            {
+                if (!ProdutoCarregado)
+                {
+                    MessageBox.Show("Consulte Um Produto Antes de Alterá-lo.");
+                    return;
+                }
 
-    //        btnNovo.Enabled = true;
-    //        btnAlterar.Enabled = encontrouCliente;
-    //        btnExcluir.Enabled = encontrouCliente;
-    //        btnSalvar.Enabled = false;
-    //        btnCancelar.Enabled = false;
-    //        btnFechar.Enabled = true;
+                Produto ProdutoAlterado = CriarProdutoComDadosDoFormulario();
+                ProdutoAlterado.IdProduto = ProdutoAtual.IdProduto;
 
-    //        if (!encontrouCliente)
-    //        {
-    //            LimparCamposDados();
-    //            clienteAtual = new Cliente();
-    //        }
-    //    }
+                try
+                {
+                    if (ProdutoAlterado.Alterar())
+                    {
+                        ProdutoAtual = ProdutoAlterado;
+                        preenchendoCampos = true;
+                        ExibirProduto(ProdutoAtual);
+                        PrepararConsulta(true);
+                        preenchendoCampos = false;
+                        MessageBox.Show("Produto Alterado Com Sucesso.");
+                        AtualizarGrid();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Nenhum Produto Foi Alterada.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ExibirErroBanco("alterar", ex);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Inicie Uma Inclusão ou Alteração Antes de Salvar.");
+            }
+        }
 
-    //    private void PrepararInclusao()
-    //    {
-    //        Modo = Rotina.Inclusao;
-    //        clienteCarregado = false;
-    //        clienteAtual = new Cliente();
-    //        LimparCamposDados();
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            if (Modo != Rotina.Consulta || !ProdutoCarregado)
+            {
+                MessageBox.Show("Consulte Um Produto Antes de Excluí-lo.");
+                return;
+            }
 
-    //        grpLocalizar.Enabled = false;
-    //        DefinirCamposEditaveis(true);
-    //        txtIdCliente.ReadOnly = true;
+            DialogResult resposta = MessageBox.Show(
+                "Confirma a Exclusão Deste Produto?\n\n" +
+                "Código: " + ProdutoAtual.IdProduto + "\n" +
+                "Nome: " + ProdutoAtual.Nome,
+                "Confirmar exclusão",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
 
-    //        btnNovo.Enabled = false;
-    //        btnAlterar.Enabled = false;
-    //        btnExcluir.Enabled = false;
-    //        btnSalvar.Enabled = true;
-    //        btnCancelar.Enabled = true;
-    //        btnFechar.Enabled = true;
+            if (resposta != DialogResult.Yes)
+                return;
 
-    //        txtNome.Focus();
-    //    }
+            try
+            {
+                if (ProdutoAtual.Excluir())
+                {
+                    MessageBox.Show("Produto Excluído Com Sucesso.");
+                    PrepararConsulta(false);
+                    AtualizarGrid();
+                }
+                else
+                {
+                    MessageBox.Show("O Produto Não Foi Encontrado Para Exclusão.");
+                    PrepararConsulta(false);
+                }
+            }
+            catch (Exception ex)
+            {
+                ExibirErroBanco("excluir", ex);
+            }
+        }
 
-    //    private void PrepararAlteracao()
-    //    {
-    //        if (!clienteCarregado)
-    //            return;
+        private void FrmProduto_Load(object sender, EventArgs e)
+        {
+            CarregarCategorias();
+            PrepararConsulta(false);
+            AtualizarGrid();
+        }
 
-    //        Modo = Rotina.Alteracao;
+        private void CarregarCategorias()
+        {
+            preenchendoCampos = true;
+            try
+            {
+                Categoria cat = new Categoria();
+                cmbCategoria.DataSource = cat.ListarTodas();
+                cmbCategoria.DisplayMember = "Nome";
+                cmbCategoria.ValueMember = "IdCategoria";
+                cmbCategoria.SelectedIndex = -1;
+            }
+            finally
+            {
+                preenchendoCampos = false;
+            }
+        }
 
-    //        grpLocalizar.Enabled = false;
-    //        DefinirCamposEditaveis(true);
-    //        txtIdCliente.ReadOnly = true;
+        private void ExibirProduto(Produto prod)
+        {
+            txtCodigoProduto.Text = prod.IdProduto.ToString();
+            txtNomeProduto.Text = prod.Nome;
+            txtPreco.Text = prod.Preco > 0 ? prod.Preco.ToString("N2") : "";
+            cmbCategoria.SelectedValue = prod.IdCategoria;
+        }
 
-    //        btnNovo.Enabled = false;
-    //        btnAlterar.Enabled = false;
-    //        btnExcluir.Enabled = false;
-    //        btnSalvar.Enabled = true;
-    //        btnCancelar.Enabled = true;
-    //        btnFechar.Enabled = true;
+        private bool TentarObterPreco(out decimal preco)
+        {
+            string textoLimpo = txtPreco.Text.Replace("R$", "").Replace("_", "").Trim();
+            return decimal.TryParse(textoLimpo, out preco);
+        }
 
-    //        txtNome.Focus();
-    //    }
+        private void PrepararConsulta(bool encontrouProduto)
+        {
+            Modo = Rotina.Consulta;
+            ProdutoCarregado = encontrouProduto;
 
-    //    private void DefinirCamposEditaveis(bool editaveis)
-    //    {
-    //        txtIdCliente.ReadOnly = true;
-    //        txtNome.ReadOnly = !editaveis;
-    //        txtEmail.ReadOnly = !editaveis;
-    //        txtTelefone.ReadOnly = !editaveis;
-    //    }
+            txtCodigoProduto.Enabled = true;
+            txtCodigoProduto.ReadOnly = false;
+            txtNomeProduto.Enabled = true;
+            txtNomeProduto.ReadOnly = false;
+            txtPreco.Enabled = true;
+            txtPreco.ReadOnly = false;
+            cmbCategoria.Enabled = true;
 
-    //    private void LimparCamposDados()
-    //    {
-    //        txtIdCliente.Clear();
-    //        txtNome.Clear();
-    //        txtEmail.Clear();
-    //        txtTelefone.Clear();
-    //    }
+            btnNovo.Enabled = true;
+            btnAlterar.Enabled = encontrouProduto;
+            btnExcluir.Enabled = encontrouProduto;
+            btnSalvar.Enabled = false;
+            btnCancelar.Enabled = encontrouProduto;
+            btnFechar.Enabled = true;
 
-    //    private void ExibirCliente(Cliente cliente)
-    //    {
-    //        txtIdCliente.Text = cliente.IdCliente.ToString();
-    //        txtNome.Text = cliente.Nome;
-    //        txtEmail.Text = cliente.Email;
-    //        txtTelefone.Text = cliente.Telefone;
-    //    }
+            if (!encontrouProduto)
+            {
+                LimparCamposDados();
+                ProdutoAtual = new Produto();
+            }
+        }
 
-    //    private Cliente CriarClienteComDadosDoFormulario()
-    //    {
-    //        Cliente Cl = new Cliente();
-    //        Cl.Nome = txtNome.Text.Trim();
-    //        Cl.Email = txtEmail.Text.Trim();
-    //        Cl.Telefone = txtTelefone.Text.Trim();
-    //        return Cl;
+        private void PrepararInclusao()
+        {
+            Modo = Rotina.Inclusao;
+            ProdutoCarregado = false;
+            ProdutoAtual = new Produto();
+            LimparCamposDados();
 
-    //    }
+            DefinirCamposEditaveis(true);
+            txtCodigoProduto.ReadOnly = true;
+            cmbCategoria.Enabled = true;
 
-    //    private bool ValidarCampos()
-    //    {
-    //        if (string.IsNullOrWhiteSpace(txtNome.Text))
-    //        {
-    //            MessageBox.Show("Informe o nome do cliente.");
-    //            txtNome.Focus();
-    //            return false;
-    //        }
+            btnNovo.Enabled = false;
+            btnAlterar.Enabled = false;
+            btnExcluir.Enabled = false;
+            btnSalvar.Enabled = true;
+            btnCancelar.Enabled = true;
+            btnFechar.Enabled = true;
 
-    //        if (string.IsNullOrWhiteSpace(txtEmail.Text))
-    //        {
-    //            MessageBox.Show("Informe o e-mail do cliente.");
-    //            txtEmail.Focus();
-    //            return false;
-    //        }
+            txtNomeProduto.Focus();
+        }
 
-    //        return true;
-    //    }
+        private void PrepararAlteracao()
+        {
+            if (!ProdutoCarregado)
+                return;
 
-    //    private void btnNovo_Click(object sender, EventArgs e)
-    //    {
-    //        PrepararInclusao();
-    //    }
+            Modo = Rotina.Alteracao;
 
-    //    private void btnAlterar_Click(object sender, EventArgs e)
-    //    {
-    //        PrepararAlteracao();
-    //    }
+            DefinirCamposEditaveis(true);
+            txtCodigoProduto.ReadOnly = true;
 
-    //    private void btnSalvar_Click(object sender, EventArgs e)
-    //    {
-    //        if (!ValidarCampos())
-    //            return;
+            btnNovo.Enabled = false;
+            btnAlterar.Enabled = false;
+            btnExcluir.Enabled = false;
+            btnSalvar.Enabled = true;
+            btnCancelar.Enabled = true;
+            btnFechar.Enabled = true;
 
-    //        if (Modo == Rotina.Inclusao)
-    //        {
-    //            Cliente novoCliente = CriarClienteComDadosDoFormulario();
+            txtNomeProduto.Focus();
+        }
 
-    //            try
-    //            {
-    //                if (novoCliente.Incluir())
-    //                {
-    //                    clienteAtual = novoCliente;
-    //                    ExibirCliente(clienteAtual);
-    //                    txtLocalizar.Text = clienteAtual.IdCliente.ToString();
-    //                    PrepararConsulta(true);
-    //                    MessageBox.Show("Cliente incluído com sucesso.");
-    //                }
-    //                else
-    //                {
-    //                    MessageBox.Show("Não foi possível incluir o cliente.");
-    //                }
-    //            }
-    //            catch (Exception ex)
-    //            {
-    //                ExibirErroBanco("incluir", ex);
-    //            }
-    //        }
-    //        else if (Modo == Rotina.Alteracao)
-    //        {
-    //            if (!clienteCarregado)
-    //            {
-    //                MessageBox.Show("Consulte um cliente antes de alterá-lo.");
-    //                return;
-    //            }
+        private void DefinirCamposEditaveis(bool editaveis)
+        {
+            txtCodigoProduto.ReadOnly = !editaveis;
+            txtNomeProduto.ReadOnly = !editaveis;
+            txtPreco.ReadOnly = !editaveis;
+            cmbCategoria.Enabled = editaveis;
+        }
 
-    //            Cliente clienteAlterado = CriarClienteComDadosDoFormulario();
-    //            clienteAlterado.IdCliente = clienteAtual.IdCliente;
+        private void LimparCamposDados()
+        {
+            txtCodigoProduto.Clear();
+            txtNomeProduto.Clear();
+            cmbCategoria.SelectedIndex = -1;
+            txtPreco.Clear();
+        }
 
-    //            try
-    //            {
-    //                if (clienteAlterado.Alterar())
-    //                {
-    //                    clienteAtual = clienteAlterado;
-    //                    ExibirCliente(clienteAtual);
-    //                    PrepararConsulta(true);
-    //                    MessageBox.Show("Cliente alterado com sucesso.");
-    //                }
-    //                else
-    //                {
-    //                    MessageBox.Show("Nenhum cliente foi alterado.");
-    //                }
-    //            }
-    //            catch (Exception ex)
-    //            {
-    //                ExibirErroBanco("alterar", ex);
-    //            }
-    //        }
-    //        else
-    //        {
-    //            MessageBox.Show("Inicie uma inclusão ou alteração antes de salvar.");
-    //        }
-    //    }
+        private Produto CriarProdutoComDadosDoFormulario()
+        {
+            TentarObterPreco(out decimal preco);
 
-    //    private void btnConsultar_Click(object sender, EventArgs e)
-    //    {
-    //        if (!int.TryParse(txtLocalizar.Text.Trim(), out int idCliente))
-    //        {
-    //            PrepararConsulta(false);
-    //            MessageBox.Show("Digite um código de cliente numérico.");
-    //            txtLocalizar.Focus();
-    //            txtLocalizar.SelectAll();
-    //            return;
-    //        }
+            return new Produto
+            {
+                Nome = txtNomeProduto.Text.Trim(),
+                Preco = preco,
+                IdCategoria = Convert.ToInt32(cmbCategoria.SelectedValue)
+            };
+        }
 
-    //        // Evita manter outro cliente selecionado se esta consulta falhar.
-    //        PrepararConsulta(false);
+        private bool ValidarCampos()
+        {
+            if (string.IsNullOrWhiteSpace(txtNomeProduto.Text))
+            {
+                MessageBox.Show("Informe o Nome do Produto.");
+                txtNomeProduto.Focus();
+                return false;
+            }
 
-    //        Cliente clienteConsultado = new Cliente();
+            if (!TentarObterPreco(out decimal preco) || preco <= 0)
+            {
+                MessageBox.Show("Informe um Preço válido maior que zero.");
+                txtPreco.Focus();
+                return false;
+            }
 
-    //        try
-    //        {
-    //            if (clienteConsultado.Consultar(idCliente))
-    //            {
-    //                clienteAtual = clienteConsultado;
-    //                ExibirCliente(clienteAtual);
-    //                PrepararConsulta(true);
-    //                MessageBox.Show("Cliente encontrado.");
-    //            }
-    //            else
-    //            {
-    //                PrepararConsulta(false);
-    //                MessageBox.Show("Não foi encontrado cliente com esse código.");
-    //                txtLocalizar.Focus();
-    //            }
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ExibirErroBanco("consultar", ex);
-    //        }
-    //    }
+            if (cmbCategoria.SelectedIndex < 0)
+            {
+                MessageBox.Show("Selecione uma Categoria.");
+                cmbCategoria.Focus();
+                return false;
+            }
 
-    //    private void btnExcluir_Click(object sender, EventArgs e)
-    //    {
-    //        if (Modo != Rotina.Consulta || !clienteCarregado)
-    //        {
-    //            MessageBox.Show("Consulte um cliente antes de excluí-lo.");
-    //            return;
-    //        }
+            return true;
+        }
 
-    //        DialogResult resposta = MessageBox.Show(
-    //            "Confirma a exclusão deste cliente?\n\n" +
-    //            "Código: " + clienteAtual.IdCliente + "\n" +
-    //            "Nome: " + clienteAtual.Nome,
-    //            "Confirmar exclusão",
-    //            MessageBoxButtons.YesNo,
-    //            MessageBoxIcon.Warning);
+        private void AtualizarGrid()
+        {
+            preenchendoCampos = true;
+            try
+            {
+                Produto prod = new Produto();
+                dtgProduto.AutoGenerateColumns = false;
+                dtgProduto.DataSource = prod.ListarTodos();
+                dtgProduto.ClearSelection();
+                dtgProduto.CurrentCell = null;
+            }
+            finally
+            {
+                preenchendoCampos = false;
+            }
+        }
 
-    //        if (resposta != DialogResult.Yes)
-    //            return;
+        private void FiltrarGrid()
+        {
+            if (Modo != Rotina.Consulta || preenchendoCampos)
+                return;
 
-    //        try
-    //        {
-    //            if (clienteAtual.Excluir())
-    //            {
-    //                MessageBox.Show("Cliente excluído com sucesso.");
-    //                PrepararConsulta(false);
-    //            }
-    //            else
-    //            {
-    //                MessageBox.Show("O cliente não foi encontrado para exclusão.");
-    //                PrepararConsulta(false);
-    //            }
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ExibirErroBanco("excluir", ex);
-    //        }
-    //    }
+            if (dtgProduto.DataSource is DataTable dt)
+            {
+                List<string> filtros = new List<string>();
 
-    //    private void btnCancelar_Click(object sender, EventArgs e)
-    //    {
-    //        if (Modo == Rotina.Alteracao && clienteCarregado)
-    //        {
-    //            ExibirCliente(clienteAtual);
-    //            PrepararConsulta(true);
-    //        }
-    //        else if (Modo == Rotina.Inclusao)
-    //        {
-    //            PrepararConsulta(false);
-    //        }
-    //    }
+                string codigo = txtCodigoProduto.Text.Trim().Replace("'", "''");
+                string nome = txtNomeProduto.Text.Trim().Replace("'", "''");
 
-    //    private void ExibirErroBanco(string operacao, Exception ex)
-    //    {
-    //        MessageBox.Show(
-    //            "Erro ao " + operacao + " o cliente:\n" + ex.Message,
-    //            "Erro no banco de dados",
-    //            MessageBoxButtons.OK,
-    //            MessageBoxIcon.Error);
-    //    }
+                if (!string.IsNullOrEmpty(codigo))
+                {
+                    filtros.Add($"CONVERT(IdProduto, 'System.String') LIKE '%{codigo}%'");
+                }
 
-    //    private void btnFechar_Click(object sender, EventArgs e)
-    //    {
-    //        if (MessageBox.Show(
-    //                "Confirma fechar o formulário?",
-    //                "Fechar",
-    //                MessageBoxButtons.YesNo,
-    //                MessageBoxIcon.Question) == DialogResult.Yes)
-    //        {
-    //            Close();
-    //        }
-    //    }
-    //}
-}
+                if (!string.IsNullOrEmpty(nome))
+                {
+                    filtros.Add($"Nome LIKE '%{nome}%'");
+                }
+
+                if (!string.IsNullOrEmpty(txtPreco.Text))
+                {
+                    string precoFiltro = txtPreco.Text.Replace(".", "").Replace(",", ".");
+                    filtros.Add($"CONVERT(Preco, 'System.String') LIKE '%{precoFiltro}%'");
+                }
+
+                if (cmbCategoria.SelectedIndex >= 0 && cmbCategoria.SelectedValue != null)
+                {
+                    filtros.Add($"IdCategoria = {cmbCategoria.SelectedValue}");
+                }
+
+                dt.DefaultView.RowFilter = string.Join(" AND ", filtros);
+                btnCancelar.Enabled = filtros.Count > 0 || ProdutoCarregado;
+            }
+        }
+
+        private void ExibirErroBanco(string operacao, Exception ex)
+        {
+            MessageBox.Show(
+                "Erro ao " + operacao + " o cliente:\n" + ex.Message,
+                "Erro no banco de dados",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
+
+        private void txtCodigoProduto_TextChanged(object sender, EventArgs e)
+        {
+            FiltrarGrid();
+        }
+
+        private void txtNomeProduto_TextChanged(object sender, EventArgs e)
+        {
+            FiltrarGrid();
+        }
+        private void cmbCategoria_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FiltrarGrid();
+        }
+
+        private void txtPreco_TextChanged(object sender, EventArgs e)
+        {
+            txtPreco.TextChanged -= txtPreco_TextChanged;
+
+            try
+            {
+                string apenasNumeros = new string(txtPreco.Text.Where(char.IsDigit).ToArray());
+
+                if (string.IsNullOrEmpty(apenasNumeros) || long.Parse(apenasNumeros) == 0)
+                {
+                    txtPreco.Text = "";
+                }
+                else
+                {
+                    decimal valor = decimal.Parse(apenasNumeros) / 100m;
+                    txtPreco.Text = valor.ToString("N2");
+
+                    txtPreco.SelectionStart = txtPreco.Text.Length;
+                }
+            }
+            finally
+            {
+                txtPreco.TextChanged += txtPreco_TextChanged;
+            }
+
+            FiltrarGrid();
+        }
+
+        private void dtgProduto_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (Modo != Rotina.Consulta || preenchendoCampos)
+                return;
+
+            if (e.RowIndex < 0)
+                return;
+
+            preenchendoCampos = true;
+
+            try
+            {
+                if (dtgProduto.Rows[e.RowIndex].DataBoundItem is DataRowView drv)
+                {
+                    ProdutoAtual = new Produto
+                    {
+                        IdProduto = Convert.ToInt32(drv["IdProduto"]),
+                        Nome = drv["Nome"].ToString(),
+                        Preco = Convert.ToDecimal(drv["Preco"]),
+                        IdCategoria = Convert.ToInt32(drv["IdCategoria"])
+                    };
+
+                    ExibirProduto(ProdutoAtual);
+                    PrepararConsulta(true);
+                }
+            }
+            catch (Exception ex)
+            {
+                ExibirErroBanco("consultar", ex);
+            }
+            finally
+            {
+                preenchendoCampos = false;
+            }
+        }
+
+        private void FrmProduto_Shown(object sender, EventArgs e)
+        {
+            preenchendoCampos = true;
+            try
+            {
+                dtgProduto.ClearSelection();
+                dtgProduto.CurrentCell = null;
+                PrepararConsulta(false);
+            }
+            finally
+            {
+                preenchendoCampos = false;
+            }
+        }
+    }
 }

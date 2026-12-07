@@ -15,7 +15,7 @@ namespace SistemaVendas
         public string Nome
         {
             get { return nome; }
-            set { nome = value.Trim().ToUpper(); }
+            set { nome = value.Trim(); }
         }
 
         public bool Consultar(int idCategoria)
@@ -129,7 +129,7 @@ namespace SistemaVendas
 
         public DataTable ListarTodas()
         {
-            string sql = "SELECT IdCategoria, Nome FROM Categoria;";
+            string sql = "SELECT IdCategoria, Nome FROM Categoria ORDER BY IdCategoria ASC;";
             DataTable dt = new DataTable();
 
             using (SqlConnection conn = conexao.CriarConexao())

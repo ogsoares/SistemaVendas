@@ -42,43 +42,46 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(23, 43);
+            label1.Location = new Point(26, 57);
             label1.Name = "label1";
-            label1.Size = new Size(232, 20);
+            label1.Size = new Size(208, 25);
             label1.TabIndex = 0;
-            label1.Text = "Digite seu e-mail ou prontuário:";
+            label1.Text = "Digite seu prontuário:";
             // 
             // txtLogin
             // 
-            txtLogin.Location = new Point(23, 66);
+            txtLogin.Location = new Point(26, 88);
+            txtLogin.Margin = new Padding(3, 4, 3, 4);
             txtLogin.Name = "txtLogin";
-            txtLogin.Size = new Size(297, 23);
+            txtLogin.Size = new Size(339, 27);
             txtLogin.TabIndex = 1;
             // 
             // txtSenha
             // 
-            txtSenha.Location = new Point(23, 129);
+            txtSenha.Location = new Point(26, 172);
+            txtSenha.Margin = new Padding(3, 4, 3, 4);
             txtSenha.Name = "txtSenha";
             txtSenha.PasswordChar = '*';
-            txtSenha.Size = new Size(297, 23);
+            txtSenha.Size = new Size(339, 27);
             txtSenha.TabIndex = 2;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(23, 106);
+            label2.Location = new Point(26, 141);
             label2.Name = "label2";
-            label2.Size = new Size(128, 20);
+            label2.Size = new Size(161, 25);
             label2.TabIndex = 3;
             label2.Text = "Digite sua senha:";
             // 
             // btnEntrar
             // 
             btnEntrar.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEntrar.Location = new Point(23, 175);
+            btnEntrar.Location = new Point(26, 233);
+            btnEntrar.Margin = new Padding(3, 4, 3, 4);
             btnEntrar.Name = "btnEntrar";
-            btnEntrar.Size = new Size(297, 34);
+            btnEntrar.Size = new Size(339, 45);
             btnEntrar.TabIndex = 3;
             btnEntrar.Text = "Entrar";
             btnEntrar.UseVisualStyleBackColor = true;
@@ -92,17 +95,19 @@
             panel1.Controls.Add(txtLogin);
             panel1.Controls.Add(txtSenha);
             panel1.Controls.Add(label2);
-            panel1.Location = new Point(175, 71);
+            panel1.Location = new Point(200, 95);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(344, 281);
+            panel1.Size = new Size(393, 375);
             panel1.TabIndex = 5;
             // 
             // btnSair
             // 
             btnSair.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSair.Location = new Point(23, 215);
+            btnSair.Location = new Point(26, 287);
+            btnSair.Margin = new Padding(3, 4, 3, 4);
             btnSair.Name = "btnSair";
-            btnSair.Size = new Size(297, 34);
+            btnSair.Size = new Size(339, 45);
             btnSair.TabIndex = 4;
             btnSair.Text = "Sair";
             btnSair.UseVisualStyleBackColor = true;
@@ -111,13 +116,14 @@
             // FrmLogin
             // 
             AcceptButton = btnEntrar;
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnSair;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             ControlBox = false;
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmLogin";

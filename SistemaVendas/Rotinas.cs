@@ -10,10 +10,16 @@ namespace SistemaVendas
         public static Boolean ValidaCPF(string cpf)
         {
             int soma = 0, resto, dig;
-            //retiro caracteres ". / -"
-            cpf = cpf.Replace(".", "").Replace("-", "").Replace("/", "");
-            //verifico se sobrou 11 caracteres
+
+            if (string.IsNullOrWhiteSpace(cpf))
+                return false;
+
+            cpf = Regex.Replace(cpf, @"[^\d]", "");
+
             if (cpf.Length != 11)
+                return false;
+
+            if (new string(cpf[0], 11) == cpf)
                 return false;
 
             //verificação do primeiro dígito
@@ -55,23 +61,6 @@ namespace SistemaVendas
                 return false;
             else
                 return true;
-
-        }
-        public static bool ValidarEmail(string email)
-        {
-            // E-mail vazio ou só com espaços não é válido
-            if (string.IsNullOrWhiteSpace(email))
-                return false;
-
-            email = email.Trim();
-
-            // Padrão: usuario@dominio.extensao
-            // [^@\s]+  -> um ou mais caracteres que não sejam @ nem espaço
-            // @        -> exatamente um arroba
-            // \.       -> um ponto antes da extensão (ex.: .com, .br)
-            string padrao = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-
-            return Regex.IsMatch(email, padrao);
         }
     }
 }

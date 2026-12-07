@@ -36,16 +36,11 @@
             btnFechar = new Button();
             btnExcluir = new Button();
             btnAlterar = new Button();
-            btnConsultar = new Button();
             btnSalvar = new Button();
             btnNovo = new Button();
             btnCancelar = new Button();
             dtgCategoria = new DataGridView();
-            idCategoriaDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            nomeDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             categoriaBindingSource = new BindingSource(components);
-            label3 = new Label();
-            txtPesquisaCategoria = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dtgCategoria).BeginInit();
             ((System.ComponentModel.ISupportInitialize)categoriaBindingSource).BeginInit();
             SuspendLayout();
@@ -53,7 +48,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(61, 114);
+            label1.Location = new Point(34, 60);
             label1.Name = "label1";
             label1.Size = new Size(61, 20);
             label1.TabIndex = 0;
@@ -62,7 +57,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(69, 150);
+            label2.Location = new Point(42, 96);
             label2.Name = "label2";
             label2.Size = new Size(53, 20);
             label2.TabIndex = 1;
@@ -70,28 +65,30 @@
             // 
             // txtCodigoCategoria
             // 
-            txtCodigoCategoria.Location = new Point(128, 111);
+            txtCodigoCategoria.Location = new Point(101, 57);
             txtCodigoCategoria.Margin = new Padding(3, 4, 3, 4);
             txtCodigoCategoria.MaxLength = 50;
             txtCodigoCategoria.Name = "txtCodigoCategoria";
-            txtCodigoCategoria.Size = new Size(110, 27);
+            txtCodigoCategoria.Size = new Size(124, 27);
             txtCodigoCategoria.TabIndex = 2;
+            txtCodigoCategoria.TextChanged += txtCodigoCategoria_TextChanged;
             // 
             // txtNomeCategoria
             // 
-            txtNomeCategoria.Location = new Point(128, 147);
+            txtNomeCategoria.Location = new Point(101, 93);
             txtNomeCategoria.Margin = new Padding(3, 4, 3, 4);
             txtNomeCategoria.MaxLength = 70;
             txtNomeCategoria.Name = "txtNomeCategoria";
-            txtNomeCategoria.Size = new Size(183, 27);
+            txtNomeCategoria.Size = new Size(191, 27);
             txtNomeCategoria.TabIndex = 3;
+            txtNomeCategoria.TextChanged += txtNomeCategoria_TextChanged;
             // 
             // btnFechar
             // 
-            btnFechar.Location = new Point(200, 16);
+            btnFechar.Location = new Point(222, 18);
             btnFechar.Margin = new Padding(3, 4, 3, 4);
             btnFechar.Name = "btnFechar";
-            btnFechar.Size = new Size(86, 31);
+            btnFechar.Size = new Size(94, 31);
             btnFechar.TabIndex = 19;
             btnFechar.Text = "Fechar";
             btnFechar.UseVisualStyleBackColor = true;
@@ -99,10 +96,10 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(107, 461);
+            btnExcluir.Location = new Point(122, 364);
             btnExcluir.Margin = new Padding(3, 4, 3, 4);
             btnExcluir.Name = "btnExcluir";
-            btnExcluir.Size = new Size(86, 31);
+            btnExcluir.Size = new Size(94, 31);
             btnExcluir.TabIndex = 18;
             btnExcluir.Text = "Excluir";
             btnExcluir.UseVisualStyleBackColor = true;
@@ -110,32 +107,21 @@
             // 
             // btnAlterar
             // 
-            btnAlterar.Location = new Point(15, 461);
+            btnAlterar.Location = new Point(22, 364);
             btnAlterar.Margin = new Padding(3, 4, 3, 4);
             btnAlterar.Name = "btnAlterar";
-            btnAlterar.Size = new Size(86, 31);
+            btnAlterar.Size = new Size(94, 31);
             btnAlterar.TabIndex = 17;
             btnAlterar.Text = "Alterar";
             btnAlterar.UseVisualStyleBackColor = true;
             btnAlterar.Click += btnAlterar_Click;
             // 
-            // btnConsultar
-            // 
-            btnConsultar.Location = new Point(107, 16);
-            btnConsultar.Margin = new Padding(3, 4, 3, 4);
-            btnConsultar.Name = "btnConsultar";
-            btnConsultar.Size = new Size(86, 31);
-            btnConsultar.TabIndex = 16;
-            btnConsultar.Text = "Consultar";
-            btnConsultar.UseVisualStyleBackColor = true;
-            btnConsultar.Click += btnConsultar_Click;
-            // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(200, 461);
+            btnSalvar.Location = new Point(122, 18);
             btnSalvar.Margin = new Padding(3, 4, 3, 4);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(86, 31);
+            btnSalvar.Size = new Size(94, 31);
             btnSalvar.TabIndex = 15;
             btnSalvar.Text = "Salvar";
             btnSalvar.UseVisualStyleBackColor = true;
@@ -143,10 +129,10 @@
             // 
             // btnNovo
             // 
-            btnNovo.Location = new Point(15, 16);
+            btnNovo.Location = new Point(22, 18);
             btnNovo.Margin = new Padding(3, 4, 3, 4);
             btnNovo.Name = "btnNovo";
-            btnNovo.Size = new Size(86, 31);
+            btnNovo.Size = new Size(94, 31);
             btnNovo.TabIndex = 14;
             btnNovo.Text = "Novo";
             btnNovo.UseVisualStyleBackColor = true;
@@ -154,10 +140,10 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(293, 461);
+            btnCancelar.Location = new Point(222, 364);
             btnCancelar.Margin = new Padding(3, 4, 3, 4);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(86, 31);
+            btnCancelar.Size = new Size(94, 31);
             btnCancelar.TabIndex = 37;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -168,72 +154,27 @@
             dtgCategoria.AllowUserToAddRows = false;
             dtgCategoria.AutoGenerateColumns = false;
             dtgCategoria.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtgCategoria.Columns.AddRange(new DataGridViewColumn[] { idCategoriaDataGridViewTextBoxColumn, nomeDataGridViewTextBoxColumn });
             dtgCategoria.DataSource = categoriaBindingSource;
-            dtgCategoria.Location = new Point(57, 204);
+            dtgCategoria.Location = new Point(22, 127);
             dtgCategoria.Margin = new Padding(3, 4, 3, 4);
             dtgCategoria.Name = "dtgCategoria";
             dtgCategoria.ReadOnly = true;
             dtgCategoria.RowHeadersWidth = 51;
             dtgCategoria.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtgCategoria.Size = new Size(278, 229);
+            dtgCategoria.Size = new Size(294, 229);
             dtgCategoria.TabIndex = 38;
             dtgCategoria.CellClick += dtgCategoria_CellClick;
-            // 
-            // idCategoriaDataGridViewTextBoxColumn
-            // 
-            idCategoriaDataGridViewTextBoxColumn.DataPropertyName = "IdCategoria";
-            idCategoriaDataGridViewTextBoxColumn.HeaderText = "IdCategoria";
-            idCategoriaDataGridViewTextBoxColumn.MinimumWidth = 6;
-            idCategoriaDataGridViewTextBoxColumn.Name = "idCategoriaDataGridViewTextBoxColumn";
-            idCategoriaDataGridViewTextBoxColumn.ReadOnly = true;
-            idCategoriaDataGridViewTextBoxColumn.Width = 125;
-            // 
-            // nomeDataGridViewTextBoxColumn
-            // 
-            nomeDataGridViewTextBoxColumn.DataPropertyName = "Nome";
-            nomeDataGridViewTextBoxColumn.HeaderText = "Nome";
-            nomeDataGridViewTextBoxColumn.MinimumWidth = 6;
-            nomeDataGridViewTextBoxColumn.Name = "nomeDataGridViewTextBoxColumn";
-            nomeDataGridViewTextBoxColumn.ReadOnly = true;
-            nomeDataGridViewTextBoxColumn.Width = 125;
-            // 
-            // categoriaBindingSource
-            // 
-            categoriaBindingSource.DataSource = typeof(Categoria);
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(49, 79);
-            label3.Name = "label3";
-            label3.Size = new Size(73, 20);
-            label3.TabIndex = 39;
-            label3.Text = "Pesquisar:";
-            // 
-            // txtPesquisaCategoria
-            // 
-            txtPesquisaCategoria.Location = new Point(128, 72);
-            txtPesquisaCategoria.Margin = new Padding(3, 4, 3, 4);
-            txtPesquisaCategoria.Name = "txtPesquisaCategoria";
-            txtPesquisaCategoria.PlaceholderText = "Pesquise pelo código ou nome";
-            txtPesquisaCategoria.Size = new Size(206, 27);
-            txtPesquisaCategoria.TabIndex = 40;
-            txtPesquisaCategoria.TextChanged += txtPesquisaCategoria_TextChanged;
             // 
             // FrmCategoria
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(403, 600);
-            Controls.Add(txtPesquisaCategoria);
-            Controls.Add(label3);
+            ClientSize = new Size(340, 403);
             Controls.Add(dtgCategoria);
             Controls.Add(btnCancelar);
             Controls.Add(btnFechar);
             Controls.Add(btnExcluir);
             Controls.Add(btnAlterar);
-            Controls.Add(btnConsultar);
             Controls.Add(btnSalvar);
             Controls.Add(btnNovo);
             Controls.Add(txtNomeCategoria);
@@ -260,7 +201,6 @@
         private Button btnFechar;
         private Button btnExcluir;
         private Button btnAlterar;
-        private Button btnConsultar;
         private Button btnSalvar;
         private Button btnNovo;
         private Button btnCancelar;
@@ -268,7 +208,5 @@
         private BindingSource categoriaBindingSource;
         private DataGridViewTextBoxColumn idCategoriaDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn nomeDataGridViewTextBoxColumn;
-        private Label label3;
-        private TextBox txtPesquisaCategoria;
     }
 }

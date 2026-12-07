@@ -11,25 +11,20 @@ namespace SistemaVendas
     {
         private readonly Conexao conexao = new Conexao();
         private string nome = string.Empty;
-        private string preco = string.Empty;
-
         public int IdProduto { get; set; }
 
         public string Nome
         {
             get { return nome; }
-            set { nome = value.Trim().ToUpper(); }
+            set { nome = value.Trim(); }
         }
 
-        public string Preco
-        {
-            get { return preco; }
-            set { preco = value.Trim(); }
-        }
+        public decimal Preco { get; set; }
+        public int IdCategoria { get; set; }
 
         public bool Consultar(int idProduto)
         {
-            string sql = "SELECT IdProduto, Nome, Preco " +
+            string sql = "SELECT IdProduto, Nome, Preco, IdCategoria " +
                          "FROM Produto " +
                          "WHERE IdProduto = @IdProduto;";
 
@@ -49,7 +44,8 @@ namespace SistemaVendas
 
                         IdProduto = Convert.ToInt32(leitor["IdProduto"]);
                         Nome = leitor["Nome"].ToString();
-                        Preco = leitor["Preco"].ToString();
+                        Preco = Convert.ToDecimal(leitor["Preco"]);
+                        IdCategoria = Convert.ToInt32(leitor["IdCategoria"]);
 
                         return true;
                     }
@@ -60,16 +56,22 @@ namespace SistemaVendas
 
         public bool Incluir()
         {
-            string sql = "INSERT INTO Produto (Nome, Preco) " +
-                         "VALUES (@Nome, @Preco); " +
+            string sql = "INSERT INTO Produto (Nome, Preco, IdCategoria) " +
+                         "VALUES (@Nome, @Preco, @IdCategoria); " +
                          "SELECT CAST(SCOPE_IDENTITY() AS int);";
 
             using (SqlConnection conn = conexao.CriarConexao())
             {
                 using (SqlCommand comando = new SqlCommand(sql, conn))
                 {
-                    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 50).Value = Nome;
-                    comando.Parameters.Add("@Preco", SqlDbType.Decimal, 18).Value = decimal.Parse(Preco);
+                    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 100).Value = Nome;
+
+                    var paramPreco = comando.Parameters.Add("@Preco", SqlDbType.Decimal);
+                    paramPreco.Precision = 10;
+                    paramPreco.Scale = 2;
+                    paramPreco.Value = Preco;
+
+                    comando.Parameters.Add("@IdCategoria", SqlDbType.Int).Value = IdCategoria;
 
                     conn.Open();
 
@@ -89,28 +91,27 @@ namespace SistemaVendas
         public bool Alterar()
         {
             string sql = "UPDATE Produto " +
-                         "SET Nome = @Nome, Preco = @Preco " +
+                         "SET Nome = @Nome, Preco = @Preco, IdCategoria = @IdCategoria " +
                          "WHERE IdProduto = @IdProduto;";
 
             using (SqlConnection conn = conexao.CriarConexao())
             {
                 using (SqlCommand comando = new SqlCommand(sql, conn))
                 {
-                    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 50).Value = Nome;
-                    comando.Parameters.Add("@Preco", SqlDbType.Decimal, 18).Value = decimal.Parse(Preco);
+                    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 100).Value = Nome;
+
+                    var paramPreco = comando.Parameters.Add("@Preco", SqlDbType.Decimal);
+                    paramPreco.Precision = 10;
+                    paramPreco.Scale = 2;
+                    paramPreco.Value = Preco;
+
+                    comando.Parameters.Add("@IdCategoria", SqlDbType.Int).Value = IdCategoria;
                     comando.Parameters.Add("@IdProduto", SqlDbType.Int).Value = IdProduto;
 
                     conn.Open();
                     int linhasAfetadas = comando.ExecuteNonQuery();
 
-                    if (linhasAfetadas > 0)
-                    {
-                        return true;
-                    }
-                    else
-                    {
-                        return false;
-                    }
+                    return linhasAfetadas > 0;
                 }
             }
         }
@@ -138,6 +139,31 @@ namespace SistemaVendas
                     }
                 }
             }
+        }
+
+        public DataTable ListarTodos()
+        {
+            string sql = "SELECT p.IdProduto, " +
+                         "       p.Nome, " +
+                         "       p.Preco, " +
+                         "       p.IdCategoria, " +
+                         "       c.Nome AS NomeCategoria " +
+                         "FROM Produto p " +
+                         "INNER JOIN Categoria c ON p.IdCategoria = c.IdCategoria " +
+                         "ORDER BY p.IdProduto ASC;";
+
+            DataTable dt = new DataTable();
+
+            using (SqlConnection conn = conexao.CriarConexao())
+            {
+                using (SqlDataAdapter da = new SqlDataAdapter(sql, conn))
+                {
+                    conn.Open();
+                    da.Fill(dt);
+                }
+            }
+
+            return dt;
         }
     }
 }

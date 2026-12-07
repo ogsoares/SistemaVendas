@@ -25,25 +25,52 @@ namespace SistemaVendas
             CentralizarPainel();
         }
 
-        private bool LoginValido()
-        {
-            return txtLogin.Text == "admin" && txtSenha.Text == "admin";
-        }
-
         private void btnEntrar_Click(object sender, EventArgs e)
         {
-            if (LoginValido())
-            {
-                if (this.MdiParent is FrmPrincipal principal)
-                {
-                    principal.menuStrip1.Enabled = true;
-                }
+            string prontuario = txtLogin.Text.Trim();
+            string senha = txtSenha.Text;
 
-                this.Close();
-            }
-            else
+            if (string.IsNullOrEmpty(prontuario))
             {
-                MessageBox.Show("Login ou Senha Inválidos.", "Erro de Autenticação", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Digite seu prontuário.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtLogin.Focus();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(senha))
+            {
+                MessageBox.Show("Digite sua senha.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSenha.Focus();
+                return;
+            }
+
+            try
+            {
+                Usuario usuario = new Usuario();
+
+                if (usuario.Autenticar(prontuario, senha))
+                {
+                    if (this.MdiParent is FrmPrincipal principal)
+                    {
+                        principal.LiberarAcesso();
+                    }
+
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Prontuário ou senha inválidos.", "Falha no Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    txtSenha.Clear();
+                    txtSenha.Focus();
+                }
+            }
+            catch (InvalidOperationException exStatus)
+            {
+                MessageBox.Show(exStatus.Message, "Acesso Bloqueado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao conectar ao banco de dados:\n" + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

@@ -16,6 +16,8 @@ namespace SistemaVendas
             login.MdiParent = this;
             login.Dock = DockStyle.Fill;
             login.Show();
+
+            toolStripStatusLabel1.Text = $"Aguardando Login";
         }
 
         private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -95,10 +97,17 @@ namespace SistemaVendas
             {
                 menuStrip1.Enabled = false;
 
+                foreach (Form childForm in MdiChildren)
+                {
+                    childForm.Close();
+                }
+
                 FrmLogin login = new FrmLogin();
                 login.MdiParent = this;
                 login.Dock = DockStyle.Fill;
                 login.Show();
+
+                toolStripStatusLabel1.Text = $"Aguardando Login";
             }
         }
 
@@ -109,6 +118,41 @@ namespace SistemaVendas
             {
                 Application.Exit();
             }
+        }
+
+        public void LiberarAcesso()
+        {
+            menuStrip1.Enabled = true;
+
+            if(SessaoUsuario.Cargo == "Administrador")
+            {
+                usuáriosToolStripMenuItem.Enabled = true;
+                verFaturamentoToolStripMenuItem.Enabled = true;
+                realizarVendaToolStripMenuItem1.Enabled = false;
+                clientesToolStripMenuItem.Enabled = true;
+                produtosToolStripMenuItem.Enabled = true;
+                categoriasToolStripMenuItem.Enabled = true;
+            }
+            else if(SessaoUsuario.Cargo == "Financeiro")
+            {
+                usuáriosToolStripMenuItem.Enabled = false;
+                verFaturamentoToolStripMenuItem.Enabled = true;
+                realizarVendaToolStripMenuItem1.Enabled = false; 
+                clientesToolStripMenuItem.Enabled = false;
+                produtosToolStripMenuItem.Enabled = false;
+                categoriasToolStripMenuItem.Enabled = false;
+            }
+            else
+            {
+                usuáriosToolStripMenuItem.Enabled = false;
+                verFaturamentoToolStripMenuItem.Enabled = false;
+                realizarVendaToolStripMenuItem1.Enabled = true;
+                clientesToolStripMenuItem.Enabled = true;
+                produtosToolStripMenuItem.Enabled = true;
+                categoriasToolStripMenuItem.Enabled = true;
+            }
+
+            toolStripStatusLabel1.Text = $"Usuário: {SessaoUsuario.Nome} ({SessaoUsuario.Cargo})";
         }
     }
 }
