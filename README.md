@@ -25,12 +25,12 @@ Sistema desktop desenvolvido em **C# (Windows Forms)** integrado ao **SQL Server
 * Indicadores de quantidade de vendas e faturamento total no período.
 * **Exportação de relatórios em formato `.csv`.**
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 * **Linguagem:** C# (.NET / Windows Forms)
 * **Banco de Dados:** SQL Server Express (`Microsoft.Data.SqlClient`)
 * **Integração Externa:** API REST ViaCEP (`System.Net.Http` / `System.Text.Json`)
 
-## ⚙️ Como Executar o Projeto
+## Como Executar o Projeto
 1. **Clone o repositório:**
    ```bash
    git clone https://github.com
