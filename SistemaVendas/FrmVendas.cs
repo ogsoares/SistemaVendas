@@ -24,8 +24,6 @@ namespace SistemaVendas
 
         private void FrmVendas_Load(object sender, EventArgs e)
         {
-            ConfigurarColunasGrid();
-
             txtVendedor.Text = $"{SessaoUsuario.Prontuario} - {SessaoUsuario.Nome}";
             txtDataVenda.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
@@ -278,22 +276,6 @@ namespace SistemaVendas
             }
 
             LimparTelaVenda();
-        }
-
-        private void ConfigurarColunasGrid()
-        {
-            dtgItens.Columns.Clear();
-            dtgItens.Columns.Add("IdProduto", "Código");
-            dtgItens.Columns.Add("NomeProduto", "Produto");
-            dtgItens.Columns.Add("Quantidade", "Qtd");
-            dtgItens.Columns.Add("PrecoUnitario", "Preço Unit.");
-            dtgItens.Columns.Add("Subtotal", "Subtotal");
-
-            dtgItens.Columns["IdProduto"].Width = 70;
-            dtgItens.Columns["NomeProduto"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dtgItens.Columns["Quantidade"].Width = 60;
-            dtgItens.Columns["PrecoUnitario"].Width = 100;
-            dtgItens.Columns["Subtotal"].Width = 100;
         }
 
         private void LimparTelaVenda()

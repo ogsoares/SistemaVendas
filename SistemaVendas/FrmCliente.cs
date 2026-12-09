@@ -271,12 +271,13 @@ namespace SistemaVendas
             }
 
             DialogResult resposta = MessageBox.Show(
-                "Confirma a Exclusão Deste Cliente?\n\n" +
-                "Código: " + ClienteAtual.IdCliente + "\n" +
-                "Nome: " + ClienteAtual.Nome,
-                "Confirmar exclusão",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
+            "Confirma a Exclusão Deste Cliente?\n\n" +
+            "Código: " + ClienteAtual.IdCliente + "\n" +
+            "Nome: " + ClienteAtual.Nome + "\n\n" +
+            "(As vendas já realizadas por este cliente serão mantidas no histórico de faturamento).",
+            "Confirmar exclusão",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
 
             if (resposta != DialogResult.Yes)
                 return;

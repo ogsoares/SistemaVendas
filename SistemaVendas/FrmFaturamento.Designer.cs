@@ -28,11 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             dtpDataInicio = new DateTimePicker();
             dtpDataFim = new DateTimePicker();
             btnFiltrar = new Button();
             btnLimparFiltro = new Button();
             dtgVendas = new DataGridView();
+            CodigoVenda = new DataGridViewTextBoxColumn();
+            DataVenda = new DataGridViewTextBoxColumn();
+            Cliente = new DataGridViewTextBoxColumn();
+            Vendedor = new DataGridViewTextBoxColumn();
+            ValorTotal = new DataGridViewTextBoxColumn();
+            Status = new DataGridViewTextBoxColumn();
             dtgItensVenda = new DataGridView();
             lblQtdVendas = new Label();
             lblFaturamentoTotal = new Label();
@@ -40,6 +50,11 @@
             btnFechar = new Button();
             label1 = new Label();
             label2 = new Label();
+            CodigoProduto = new DataGridViewTextBoxColumn();
+            Produto = new DataGridViewTextBoxColumn();
+            Quantidade = new DataGridViewTextBoxColumn();
+            PrecoUnitario = new DataGridViewTextBoxColumn();
+            Subtotal = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dtgVendas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtgItensVenda).BeginInit();
             SuspendLayout();
@@ -84,6 +99,7 @@
             // 
             dtgVendas.AllowUserToAddRows = false;
             dtgVendas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dtgVendas.Columns.AddRange(new DataGridViewColumn[] { CodigoVenda, DataVenda, Cliente, Vendedor, ValorTotal, Status });
             dtgVendas.Location = new Point(32, 69);
             dtgVendas.Name = "dtgVendas";
             dtgVendas.ReadOnly = true;
@@ -93,11 +109,70 @@
             dtgVendas.TabIndex = 4;
             dtgVendas.CellClick += dtgVendas_CellClick;
             // 
+            // CodigoVenda
+            // 
+            CodigoVenda.DataPropertyName = "CodigoVenda";
+            CodigoVenda.HeaderText = "Nº Venda";
+            CodigoVenda.MinimumWidth = 6;
+            CodigoVenda.Name = "CodigoVenda";
+            CodigoVenda.ReadOnly = true;
+            CodigoVenda.Width = 125;
+            // 
+            // DataVenda
+            // 
+            DataVenda.DataPropertyName = "DataVenda";
+            dataGridViewCellStyle1.Format = "dd/MM/yyyy HH:mm";
+            DataVenda.DefaultCellStyle = dataGridViewCellStyle1;
+            DataVenda.HeaderText = "Data / Hora";
+            DataVenda.MinimumWidth = 6;
+            DataVenda.Name = "DataVenda";
+            DataVenda.ReadOnly = true;
+            DataVenda.Width = 125;
+            // 
+            // Cliente
+            // 
+            Cliente.DataPropertyName = "Cliente";
+            Cliente.HeaderText = "Cliente";
+            Cliente.MinimumWidth = 6;
+            Cliente.Name = "Cliente";
+            Cliente.ReadOnly = true;
+            Cliente.Width = 125;
+            // 
+            // Vendedor
+            // 
+            Vendedor.DataPropertyName = "Vendedor";
+            Vendedor.HeaderText = "Vendedor";
+            Vendedor.MinimumWidth = 6;
+            Vendedor.Name = "Vendedor";
+            Vendedor.ReadOnly = true;
+            Vendedor.Width = 125;
+            // 
+            // ValorTotal
+            // 
+            ValorTotal.DataPropertyName = "ValorTotal";
+            dataGridViewCellStyle2.Format = "C2";
+            ValorTotal.DefaultCellStyle = dataGridViewCellStyle2;
+            ValorTotal.HeaderText = "Valor Total";
+            ValorTotal.MinimumWidth = 6;
+            ValorTotal.Name = "ValorTotal";
+            ValorTotal.ReadOnly = true;
+            ValorTotal.Width = 125;
+            // 
+            // Status
+            // 
+            Status.DataPropertyName = "Status";
+            Status.HeaderText = "Status";
+            Status.MinimumWidth = 6;
+            Status.Name = "Status";
+            Status.ReadOnly = true;
+            Status.Width = 125;
+            // 
             // dtgItensVenda
             // 
             dtgItensVenda.AllowUserToAddRows = false;
             dtgItensVenda.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtgItensVenda.Location = new Point(32, 278);
+            dtgItensVenda.Columns.AddRange(new DataGridViewColumn[] { CodigoProduto, Produto, Quantidade, PrecoUnitario, Subtotal });
+            dtgItensVenda.Location = new Point(32, 275);
             dtgItensVenda.Name = "dtgItensVenda";
             dtgItensVenda.ReadOnly = true;
             dtgItensVenda.RowHeadersWidth = 51;
@@ -161,6 +236,55 @@
             label2.TabIndex = 11;
             label2.Text = "Data Final:";
             // 
+            // CodigoProduto
+            // 
+            CodigoProduto.DataPropertyName = "CodigoProduto";
+            CodigoProduto.HeaderText = "Cód.";
+            CodigoProduto.MinimumWidth = 6;
+            CodigoProduto.Name = "CodigoProduto";
+            CodigoProduto.ReadOnly = true;
+            CodigoProduto.Width = 125;
+            // 
+            // Produto
+            // 
+            Produto.DataPropertyName = "Produto";
+            Produto.HeaderText = "Produto";
+            Produto.MinimumWidth = 6;
+            Produto.Name = "Produto";
+            Produto.ReadOnly = true;
+            Produto.Width = 250;
+            // 
+            // Quantidade
+            // 
+            Quantidade.DataPropertyName = "Quantidade";
+            Quantidade.HeaderText = "Qtd";
+            Quantidade.MinimumWidth = 6;
+            Quantidade.Name = "Quantidade";
+            Quantidade.ReadOnly = true;
+            Quantidade.Width = 125;
+            // 
+            // PrecoUnitario
+            // 
+            PrecoUnitario.DataPropertyName = "PrecoUnitario";
+            dataGridViewCellStyle3.Format = "C2";
+            PrecoUnitario.DefaultCellStyle = dataGridViewCellStyle3;
+            PrecoUnitario.HeaderText = "Preço Unit.";
+            PrecoUnitario.MinimumWidth = 6;
+            PrecoUnitario.Name = "PrecoUnitario";
+            PrecoUnitario.ReadOnly = true;
+            PrecoUnitario.Width = 125;
+            // 
+            // Subtotal
+            // 
+            Subtotal.DataPropertyName = "Subtotal";
+            dataGridViewCellStyle4.Format = "C2";
+            Subtotal.DefaultCellStyle = dataGridViewCellStyle4;
+            Subtotal.HeaderText = "Subtotal";
+            Subtotal.MinimumWidth = 6;
+            Subtotal.Name = "Subtotal";
+            Subtotal.ReadOnly = true;
+            Subtotal.Width = 125;
+            // 
             // FrmFaturamento
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -178,6 +302,7 @@
             Controls.Add(btnFiltrar);
             Controls.Add(dtpDataFim);
             Controls.Add(dtpDataInicio);
+            ImeMode = ImeMode.Off;
             Name = "FrmFaturamento";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmFaturamento";
@@ -202,5 +327,16 @@
         private Button btnFechar;
         private Label label1;
         private Label label2;
+        private DataGridViewTextBoxColumn CodigoVenda;
+        private DataGridViewTextBoxColumn DataVenda;
+        private DataGridViewTextBoxColumn Cliente;
+        private DataGridViewTextBoxColumn Vendedor;
+        private DataGridViewTextBoxColumn ValorTotal;
+        private DataGridViewTextBoxColumn Status;
+        private DataGridViewTextBoxColumn CodigoProduto;
+        private DataGridViewTextBoxColumn Produto;
+        private DataGridViewTextBoxColumn Quantidade;
+        private DataGridViewTextBoxColumn PrecoUnitario;
+        private DataGridViewTextBoxColumn Subtotal;
     }
 }

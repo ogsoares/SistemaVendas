@@ -30,8 +30,9 @@ namespace SistemaVendas
                 Vendas venda = new Vendas();
                 DataTable dt = venda.ListarVendasPorPeriodo(inicio, fim);
 
+                dtgVendas.AutoGenerateColumns = false;
                 dtgVendas.DataSource = dt;
-                FormatarGridVendas();
+
                 CalcularTotais(dt);
 
                 dtgVendas.ClearSelection();
@@ -43,32 +44,6 @@ namespace SistemaVendas
             }
         }
 
-        private void FormatarGridVendas()
-        {
-            if (dtgVendas.Columns.Count == 0) return;
-
-            dtgVendas.Columns["CodigoVenda"].HeaderText = "Nº Venda";
-            dtgVendas.Columns["CodigoVenda"].Width = 80;
-
-            dtgVendas.Columns["DataVenda"].HeaderText = "Data / Hora";
-            dtgVendas.Columns["DataVenda"].Width = 130;
-            dtgVendas.Columns["DataVenda"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
-
-            dtgVendas.Columns["Cliente"].HeaderText = "Cliente";
-            dtgVendas.Columns["Cliente"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-
-            dtgVendas.Columns["Vendedor"].HeaderText = "Vendedor";
-            dtgVendas.Columns["Vendedor"].Width = 150;
-
-            dtgVendas.Columns["ValorTotal"].HeaderText = "Valor Total";
-            dtgVendas.Columns["ValorTotal"].Width = 110;
-            dtgVendas.Columns["ValorTotal"].DefaultCellStyle.Format = "C2";
-            dtgVendas.Columns["ValorTotal"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-
-            dtgVendas.Columns["Status"].HeaderText = "Status";
-            dtgVendas.Columns["Status"].Width = 90;
-        }
-
         private void CalcularTotais(DataTable dt)
         {
             int qtdVendas = 0;
@@ -76,7 +51,6 @@ namespace SistemaVendas
 
             foreach (DataRow row in dt.Rows)
             {
-                // Soma apenas vendas concluídas
                 if (row["Status"].ToString().Equals("Concluida", StringComparison.OrdinalIgnoreCase))
                 {
                     qtdVendas++;
@@ -112,21 +86,10 @@ namespace SistemaVendas
             {
                 int idVenda = Convert.ToInt32(dtgVendas.Rows[e.RowIndex].Cells["CodigoVenda"].Value);
                 Vendas venda = new Vendas();
-                dtgItensVenda.DataSource = venda.ListarItensDaVenda(idVenda);
 
-                if (dtgItensVenda.Columns.Count > 0)
-                {
-                    dtgItensVenda.Columns["CodigoProduto"].HeaderText = "Cód.";
-                    dtgItensVenda.Columns["CodigoProduto"].Width = 60;
-                    dtgItensVenda.Columns["Produto"].HeaderText = "Produto";
-                    dtgItensVenda.Columns["Produto"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                    dtgItensVenda.Columns["Quantidade"].HeaderText = "Qtd";
-                    dtgItensVenda.Columns["Quantidade"].Width = 60;
-                    dtgItensVenda.Columns["PrecoUnitario"].HeaderText = "Preço Unit.";
-                    dtgItensVenda.Columns["PrecoUnitario"].DefaultCellStyle.Format = "C2";
-                    dtgItensVenda.Columns["Subtotal"].HeaderText = "Subtotal";
-                    dtgItensVenda.Columns["Subtotal"].DefaultCellStyle.Format = "C2";
-                }
+                dtgItensVenda.AutoGenerateColumns = false;
+                dtgItensVenda.DataSource = venda.ListarItensDaVenda(idVenda);
+                dtgItensVenda.ClearSelection();
             }
             catch (Exception ex)
             {

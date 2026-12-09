@@ -313,10 +313,10 @@
             // 
             // btnFechar
             // 
-            btnFechar.Location = new Point(236, 16);
+            btnFechar.Location = new Point(293, 13);
             btnFechar.Margin = new Padding(3, 4, 3, 4);
             btnFechar.Name = "btnFechar";
-            btnFechar.Size = new Size(86, 31);
+            btnFechar.Size = new Size(124, 31);
             btnFechar.TabIndex = 19;
             btnFechar.Text = "Fechar";
             btnFechar.UseVisualStyleBackColor = true;
@@ -324,10 +324,10 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(122, 423);
+            btnExcluir.Location = new Point(156, 423);
             btnExcluir.Margin = new Padding(3, 4, 3, 4);
             btnExcluir.Name = "btnExcluir";
-            btnExcluir.Size = new Size(86, 31);
+            btnExcluir.Size = new Size(124, 31);
             btnExcluir.TabIndex = 18;
             btnExcluir.Text = "Excluir";
             btnExcluir.UseVisualStyleBackColor = true;
@@ -335,10 +335,10 @@
             // 
             // btnAlterar
             // 
-            btnAlterar.Location = new Point(13, 423);
+            btnAlterar.Location = new Point(15, 423);
             btnAlterar.Margin = new Padding(3, 4, 3, 4);
             btnAlterar.Name = "btnAlterar";
-            btnAlterar.Size = new Size(86, 31);
+            btnAlterar.Size = new Size(124, 31);
             btnAlterar.TabIndex = 16;
             btnAlterar.Text = "Alterar";
             btnAlterar.UseVisualStyleBackColor = true;
@@ -346,10 +346,10 @@
             // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(122, 16);
+            btnSalvar.Location = new Point(156, 13);
             btnSalvar.Margin = new Padding(3, 4, 3, 4);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(86, 31);
+            btnSalvar.Size = new Size(124, 31);
             btnSalvar.TabIndex = 15;
             btnSalvar.Text = "Salvar";
             btnSalvar.UseVisualStyleBackColor = true;
@@ -357,10 +357,10 @@
             // 
             // btnNovo
             // 
-            btnNovo.Location = new Point(13, 16);
+            btnNovo.Location = new Point(15, 16);
             btnNovo.Margin = new Padding(3, 4, 3, 4);
             btnNovo.Name = "btnNovo";
-            btnNovo.Size = new Size(86, 31);
+            btnNovo.Size = new Size(124, 31);
             btnNovo.TabIndex = 0;
             btnNovo.Text = "Novo";
             btnNovo.UseVisualStyleBackColor = true;
@@ -368,10 +368,10 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(236, 423);
+            btnCancelar.Location = new Point(293, 423);
             btnCancelar.Margin = new Padding(3, 4, 3, 4);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(86, 31);
+            btnCancelar.Size = new Size(124, 31);
             btnCancelar.TabIndex = 17;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -394,7 +394,7 @@
             mtxtTelefone.Margin = new Padding(3, 4, 3, 4);
             mtxtTelefone.Mask = "(00)00000-0000";
             mtxtTelefone.Name = "mtxtTelefone";
-            mtxtTelefone.Size = new Size(105, 27);
+            mtxtTelefone.Size = new Size(119, 27);
             mtxtTelefone.TabIndex = 5;
             mtxtTelefone.TextChanged += CamposFiltro_Changed;
             // 
@@ -425,12 +425,12 @@
             dtgCliente.AllowUserToAddRows = false;
             dtgCliente.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dtgCliente.Columns.AddRange(new DataGridViewColumn[] { Codigo, Nome, CPF, Telefone, Credito, Status });
-            dtgCliente.Location = new Point(553, 16);
+            dtgCliente.Location = new Point(550, 18);
             dtgCliente.Name = "dtgCliente";
             dtgCliente.ReadOnly = true;
             dtgCliente.RowHeadersWidth = 51;
             dtgCliente.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtgCliente.Size = new Size(661, 453);
+            dtgCliente.Size = new Size(673, 438);
             dtgCliente.TabIndex = 20;
             dtgCliente.CellClick += dtgCliente_CellClick;
             // 
@@ -502,7 +502,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1251, 502);
+            ClientSize = new Size(1235, 468);
             Controls.Add(txtCredito);
             Controls.Add(dtgCliente);
             Controls.Add(mtxtCpfCliente);

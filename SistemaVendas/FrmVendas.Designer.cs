@@ -48,6 +48,11 @@
             label4 = new Label();
             label5 = new Label();
             label6 = new Label();
+            IdProduto = new DataGridViewTextBoxColumn();
+            NomeProduto = new DataGridViewTextBoxColumn();
+            Quantidade = new DataGridViewTextBoxColumn();
+            PrecoUnitario = new DataGridViewTextBoxColumn();
+            Subtotal = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)numQuantidade).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtgItens).BeginInit();
             SuspendLayout();
@@ -100,6 +105,7 @@
             // 
             txtPrecoUnitario.Location = new Point(502, 68);
             txtPrecoUnitario.Name = "txtPrecoUnitario";
+            txtPrecoUnitario.ReadOnly = true;
             txtPrecoUnitario.Size = new Size(104, 27);
             txtPrecoUnitario.TabIndex = 48;
             // 
@@ -136,7 +142,8 @@
             // 
             dtgItens.AllowUserToAddRows = false;
             dtgItens.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtgItens.Location = new Point(26, 115);
+            dtgItens.Columns.AddRange(new DataGridViewColumn[] { IdProduto, NomeProduto, Quantidade, PrecoUnitario, Subtotal });
+            dtgItens.Location = new Point(26, 113);
             dtgItens.Name = "dtgItens";
             dtgItens.ReadOnly = true;
             dtgItens.RowHeadersWidth = 51;
@@ -238,6 +245,46 @@
             label6.TabIndex = 19;
             label6.Text = "Produto:";
             // 
+            // IdProduto
+            // 
+            IdProduto.HeaderText = "Código";
+            IdProduto.MinimumWidth = 6;
+            IdProduto.Name = "IdProduto";
+            IdProduto.ReadOnly = true;
+            IdProduto.Width = 125;
+            // 
+            // NomeProduto
+            // 
+            NomeProduto.HeaderText = "Produto";
+            NomeProduto.MinimumWidth = 6;
+            NomeProduto.Name = "NomeProduto";
+            NomeProduto.ReadOnly = true;
+            NomeProduto.Width = 405;
+            // 
+            // Quantidade
+            // 
+            Quantidade.HeaderText = "Qtd";
+            Quantidade.MinimumWidth = 6;
+            Quantidade.Name = "Quantidade";
+            Quantidade.ReadOnly = true;
+            Quantidade.Width = 125;
+            // 
+            // PrecoUnitario
+            // 
+            PrecoUnitario.HeaderText = "Preço Unit.";
+            PrecoUnitario.MinimumWidth = 6;
+            PrecoUnitario.Name = "PrecoUnitario";
+            PrecoUnitario.ReadOnly = true;
+            PrecoUnitario.Width = 125;
+            // 
+            // Subtotal
+            // 
+            Subtotal.HeaderText = "Subtotal";
+            Subtotal.MinimumWidth = 6;
+            Subtotal.Name = "Subtotal";
+            Subtotal.ReadOnly = true;
+            Subtotal.Width = 150;
+            // 
             // FrmVendas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -295,5 +342,10 @@
         private Label label4;
         private Label label5;
         private Label label6;
+        private DataGridViewTextBoxColumn IdProduto;
+        private DataGridViewTextBoxColumn NomeProduto;
+        private DataGridViewTextBoxColumn Quantidade;
+        private DataGridViewTextBoxColumn PrecoUnitario;
+        private DataGridViewTextBoxColumn Subtotal;
     }
 }

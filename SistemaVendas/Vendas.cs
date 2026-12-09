@@ -102,13 +102,13 @@ namespace SistemaVendas
         {
             string sql = @"SELECT v.idVenda AS CodigoVenda,
                           v.dataVenda AS DataVenda,
-                          c.nome AS Cliente,
-                          u.nome AS Vendedor,
+                          ISNULL(c.nome, 'Cliente Excluído') AS Cliente,
+                          ISNULL(u.nome, 'Vendedor Excluído') AS Vendedor,
                           v.valorTotal AS ValorTotal,
                           v.statusVenda AS Status
                    FROM Venda v
-                   INNER JOIN Cliente c ON v.idCliente = c.idCliente
-                   INNER JOIN Usuario u ON v.idUsuario = u.idUsuario
+                   LEFT JOIN Cliente c ON v.idCliente = c.idCliente
+                   LEFT JOIN Usuario u ON v.idUsuario = u.idUsuario
                    WHERE 1 = 1 ";
 
             if (dataInicio.HasValue)

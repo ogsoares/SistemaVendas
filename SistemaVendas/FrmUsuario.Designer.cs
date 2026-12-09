@@ -60,7 +60,7 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(203, 319);
+            btnCancelar.Location = new Point(206, 296);
             btnCancelar.Margin = new Padding(3, 4, 3, 4);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(86, 31);
@@ -71,7 +71,7 @@
             // 
             // btnFechar
             // 
-            btnFechar.Location = new Point(203, 35);
+            btnFechar.Location = new Point(206, 12);
             btnFechar.Margin = new Padding(3, 4, 3, 4);
             btnFechar.Name = "btnFechar";
             btnFechar.Size = new Size(86, 31);
@@ -82,7 +82,7 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(111, 319);
+            btnExcluir.Location = new Point(114, 296);
             btnExcluir.Margin = new Padding(3, 4, 3, 4);
             btnExcluir.Name = "btnExcluir";
             btnExcluir.Size = new Size(86, 31);
@@ -93,7 +93,7 @@
             // 
             // btnAlterar
             // 
-            btnAlterar.Location = new Point(18, 319);
+            btnAlterar.Location = new Point(21, 296);
             btnAlterar.Margin = new Padding(3, 4, 3, 4);
             btnAlterar.Name = "btnAlterar";
             btnAlterar.Size = new Size(86, 31);
@@ -104,7 +104,7 @@
             // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(111, 35);
+            btnSalvar.Location = new Point(114, 12);
             btnSalvar.Margin = new Padding(3, 4, 3, 4);
             btnSalvar.Name = "btnSalvar";
             btnSalvar.Size = new Size(86, 31);
@@ -115,7 +115,7 @@
             // 
             // btnNovo
             // 
-            btnNovo.Location = new Point(19, 35);
+            btnNovo.Location = new Point(22, 12);
             btnNovo.Margin = new Padding(3, 4, 3, 4);
             btnNovo.Name = "btnNovo";
             btnNovo.Size = new Size(86, 31);
@@ -127,7 +127,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(48, 81);
+            label1.Location = new Point(51, 58);
             label1.Name = "label1";
             label1.Size = new Size(61, 20);
             label1.TabIndex = 45;
@@ -136,7 +136,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(56, 116);
+            label2.Location = new Point(59, 93);
             label2.Name = "label2";
             label2.Size = new Size(53, 20);
             label2.TabIndex = 46;
@@ -145,7 +145,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(28, 151);
+            label3.Location = new Point(31, 128);
             label3.Name = "label3";
             label3.Size = new Size(81, 20);
             label3.TabIndex = 47;
@@ -154,7 +154,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(72, 186);
+            label5.Location = new Point(75, 163);
             label5.Name = "label5";
             label5.Size = new Size(36, 20);
             label5.TabIndex = 49;
@@ -163,7 +163,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(57, 221);
+            label6.Location = new Point(60, 198);
             label6.Name = "label6";
             label6.Size = new Size(52, 20);
             label6.TabIndex = 50;
@@ -172,7 +172,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(56, 257);
+            label7.Location = new Point(59, 234);
             label7.Name = "label7";
             label7.Size = new Size(52, 20);
             label7.TabIndex = 51;
@@ -180,7 +180,7 @@
             // 
             // txtCodigoUsuario
             // 
-            txtCodigoUsuario.Location = new Point(111, 74);
+            txtCodigoUsuario.Location = new Point(114, 51);
             txtCodigoUsuario.Margin = new Padding(3, 4, 3, 4);
             txtCodigoUsuario.Name = "txtCodigoUsuario";
             txtCodigoUsuario.Size = new Size(114, 27);
@@ -189,7 +189,7 @@
             // 
             // txtNomeUsuario
             // 
-            txtNomeUsuario.Location = new Point(111, 109);
+            txtNomeUsuario.Location = new Point(114, 86);
             txtNomeUsuario.Margin = new Padding(3, 4, 3, 4);
             txtNomeUsuario.Name = "txtNomeUsuario";
             txtNomeUsuario.Size = new Size(130, 27);
@@ -198,7 +198,7 @@
             // 
             // txtProntuarioUsuario
             // 
-            txtProntuarioUsuario.Location = new Point(111, 144);
+            txtProntuarioUsuario.Location = new Point(114, 121);
             txtProntuarioUsuario.Margin = new Padding(3, 4, 3, 4);
             txtProntuarioUsuario.Name = "txtProntuarioUsuario";
             txtProntuarioUsuario.Size = new Size(114, 27);
@@ -207,7 +207,7 @@
             // 
             // txtSenhaUsuario
             // 
-            txtSenhaUsuario.Location = new Point(111, 214);
+            txtSenhaUsuario.Location = new Point(114, 191);
             txtSenhaUsuario.Margin = new Padding(3, 4, 3, 4);
             txtSenhaUsuario.Name = "txtSenhaUsuario";
             txtSenhaUsuario.PasswordChar = '*';
@@ -218,7 +218,7 @@
             // 
             cbStatusUsuario.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatusUsuario.FormattingEnabled = true;
-            cbStatusUsuario.Location = new Point(111, 249);
+            cbStatusUsuario.Location = new Point(114, 226);
             cbStatusUsuario.Margin = new Padding(3, 4, 3, 4);
             cbStatusUsuario.Name = "cbStatusUsuario";
             cbStatusUsuario.Size = new Size(138, 28);
@@ -227,7 +227,7 @@
             // 
             // mtxtCpfUsuario
             // 
-            mtxtCpfUsuario.Location = new Point(111, 179);
+            mtxtCpfUsuario.Location = new Point(114, 156);
             mtxtCpfUsuario.Margin = new Padding(3, 4, 3, 4);
             mtxtCpfUsuario.Mask = "000,000,000-00";
             mtxtCpfUsuario.Name = "mtxtCpfUsuario";
@@ -238,7 +238,7 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(57, 292);
+            label8.Location = new Point(60, 269);
             label8.Name = "label8";
             label8.Size = new Size(52, 20);
             label8.TabIndex = 60;
@@ -248,7 +248,7 @@
             // 
             cmbCargo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCargo.FormattingEnabled = true;
-            cmbCargo.Location = new Point(111, 284);
+            cmbCargo.Location = new Point(114, 261);
             cmbCargo.Name = "cmbCargo";
             cmbCargo.Size = new Size(138, 28);
             cmbCargo.TabIndex = 61;
@@ -259,7 +259,7 @@
             dtgUsuario.AllowUserToAddRows = false;
             dtgUsuario.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dtgUsuario.Columns.AddRange(new DataGridViewColumn[] { Codigo, Nome, Prontuario, CPF, Cargo, Status });
-            dtgUsuario.Location = new Point(301, 35);
+            dtgUsuario.Location = new Point(304, 12);
             dtgUsuario.Name = "dtgUsuario";
             dtgUsuario.ReadOnly = true;
             dtgUsuario.RowHeadersWidth = 51;
@@ -326,7 +326,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1129, 382);
+            ClientSize = new Size(1129, 343);
             Controls.Add(dtgUsuario);
             Controls.Add(cmbCargo);
             Controls.Add(label8);

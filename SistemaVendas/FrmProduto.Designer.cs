@@ -55,7 +55,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(40, 90);
+            label1.Location = new Point(28, 63);
             label1.Name = "label1";
             label1.Size = new Size(61, 20);
             label1.TabIndex = 0;
@@ -64,7 +64,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(48, 125);
+            label2.Location = new Point(36, 98);
             label2.Name = "label2";
             label2.Size = new Size(53, 20);
             label2.TabIndex = 1;
@@ -73,7 +73,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(52, 159);
+            label3.Location = new Point(40, 132);
             label3.Name = "label3";
             label3.Size = new Size(49, 20);
             label3.TabIndex = 2;
@@ -82,7 +82,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(24, 194);
+            label4.Location = new Point(12, 167);
             label4.Name = "label4";
             label4.Size = new Size(77, 20);
             label4.TabIndex = 3;
@@ -90,7 +90,7 @@
             // 
             // txtCodigoProduto
             // 
-            txtCodigoProduto.Location = new Point(103, 83);
+            txtCodigoProduto.Location = new Point(91, 56);
             txtCodigoProduto.Margin = new Padding(3, 4, 3, 4);
             txtCodigoProduto.MaxLength = 50;
             txtCodigoProduto.Name = "txtCodigoProduto";
@@ -100,7 +100,7 @@
             // 
             // txtNomeProduto
             // 
-            txtNomeProduto.Location = new Point(104, 118);
+            txtNomeProduto.Location = new Point(92, 91);
             txtNomeProduto.Margin = new Padding(3, 4, 3, 4);
             txtNomeProduto.MaxLength = 70;
             txtNomeProduto.Name = "txtNomeProduto";
@@ -112,7 +112,7 @@
             // 
             cmbCategoria.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategoria.FormattingEnabled = true;
-            cmbCategoria.Location = new Point(104, 186);
+            cmbCategoria.Location = new Point(92, 159);
             cmbCategoria.Margin = new Padding(3, 4, 3, 4);
             cmbCategoria.Name = "cmbCategoria";
             cmbCategoria.Size = new Size(177, 28);
@@ -121,10 +121,10 @@
             // 
             // btnNovo
             // 
-            btnNovo.Location = new Point(24, 31);
+            btnNovo.Location = new Point(12, 15);
             btnNovo.Margin = new Padding(3, 4, 3, 4);
             btnNovo.Name = "btnNovo";
-            btnNovo.Size = new Size(86, 31);
+            btnNovo.Size = new Size(122, 31);
             btnNovo.TabIndex = 8;
             btnNovo.Text = "Novo";
             btnNovo.UseVisualStyleBackColor = true;
@@ -132,10 +132,10 @@
             // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(134, 31);
+            btnSalvar.Location = new Point(147, 15);
             btnSalvar.Margin = new Padding(3, 4, 3, 4);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(86, 31);
+            btnSalvar.Size = new Size(122, 31);
             btnSalvar.TabIndex = 9;
             btnSalvar.Text = "Salvar";
             btnSalvar.UseVisualStyleBackColor = true;
@@ -143,10 +143,10 @@
             // 
             // btnAlterar
             // 
-            btnAlterar.Location = new Point(24, 425);
+            btnAlterar.Location = new Point(12, 370);
             btnAlterar.Margin = new Padding(3, 4, 3, 4);
             btnAlterar.Name = "btnAlterar";
-            btnAlterar.Size = new Size(86, 31);
+            btnAlterar.Size = new Size(122, 31);
             btnAlterar.TabIndex = 11;
             btnAlterar.Text = "Alterar";
             btnAlterar.UseVisualStyleBackColor = true;
@@ -154,10 +154,10 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(134, 425);
+            btnExcluir.Location = new Point(147, 370);
             btnExcluir.Margin = new Padding(3, 4, 3, 4);
             btnExcluir.Name = "btnExcluir";
-            btnExcluir.Size = new Size(86, 31);
+            btnExcluir.Size = new Size(122, 31);
             btnExcluir.TabIndex = 12;
             btnExcluir.Text = "Excluir";
             btnExcluir.UseVisualStyleBackColor = true;
@@ -165,10 +165,10 @@
             // 
             // btnFechar
             // 
-            btnFechar.Location = new Point(244, 31);
+            btnFechar.Location = new Point(284, 15);
             btnFechar.Margin = new Padding(3, 4, 3, 4);
             btnFechar.Name = "btnFechar";
-            btnFechar.Size = new Size(86, 31);
+            btnFechar.Size = new Size(122, 31);
             btnFechar.TabIndex = 13;
             btnFechar.Text = "Fechar";
             btnFechar.UseVisualStyleBackColor = true;
@@ -176,10 +176,10 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(244, 425);
+            btnCancelar.Location = new Point(284, 370);
             btnCancelar.Margin = new Padding(3, 4, 3, 4);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(86, 31);
+            btnCancelar.Size = new Size(122, 31);
             btnCancelar.TabIndex = 37;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -190,13 +190,13 @@
             dtgProduto.AllowUserToAddRows = false;
             dtgProduto.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dtgProduto.Columns.AddRange(new DataGridViewColumn[] { IdProduto, Nome, Preco, NomeCategoria, IdCategoria });
-            dtgProduto.Location = new Point(24, 221);
+            dtgProduto.Location = new Point(12, 208);
             dtgProduto.MultiSelect = false;
             dtgProduto.Name = "dtgProduto";
             dtgProduto.ReadOnly = true;
             dtgProduto.RowHeadersWidth = 51;
             dtgProduto.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtgProduto.Size = new Size(554, 188);
+            dtgProduto.Size = new Size(554, 145);
             dtgProduto.TabIndex = 39;
             dtgProduto.CellClick += dtgProduto_CellClick;
             dtgProduto.CellEnter += dtgProduto_CellClick;
@@ -251,7 +251,7 @@
             // 
             // txtPreco
             // 
-            txtPreco.Location = new Point(103, 152);
+            txtPreco.Location = new Point(91, 125);
             txtPreco.Name = "txtPreco";
             txtPreco.Size = new Size(100, 27);
             txtPreco.TabIndex = 40;
@@ -263,7 +263,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(605, 600);
+            ClientSize = new Size(585, 418);
             Controls.Add(txtPreco);
             Controls.Add(dtgProduto);
             Controls.Add(btnCancelar);
